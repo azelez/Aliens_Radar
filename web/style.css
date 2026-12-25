@@ -1,0 +1,32 @@
+:root { --glow: #7dffb0; --dim: #2c7a52; --bg: #030806; --line: #14402b; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--glow); font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+#scope { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #04100b; }
+#scope::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+canvas { display: block; width: 100%; aspect-ratio: 1.6; }
+#readout { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 4px; }
+#range { font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 14px rgba(125,255,176,.6); }
+#readout small { margin-left: 6px; font-size: 20px; }
+#message { margin: 0; text-align: right; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; }
+button, input, select { font: inherit; color: var(--glow); background: #07170f; border: 1px solid var(--dim); border-radius: 6px; padding: 8px 12px; }
+button { cursor: pointer; }
+button:hover, button[aria-pressed=true], button[aria-expanded=true] { background: #11402a; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+#panel { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+#panel label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin: 8px 0; }
+#panel label.check { justify-content: flex-start; }
+#panel input:not([type=checkbox]), #panel select { width: 280px; max-width: 100%; }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--glow); }
+h2 { font-size: 16px; margin: 24px 0 8px; }
+#sensors { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.sensor { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 60px; margin-top: 8px; }
+.bars i { flex: 1; min-height: 1px; background: var(--glow); }
+.bars i.still { background: var(--dim); }
+.offline, #message.bad { color: #ff8a6b; }
+#info { color: #5fbf8b; }

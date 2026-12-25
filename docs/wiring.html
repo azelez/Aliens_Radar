@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion tracker wiring</title>
+<style>
+body { margin: 0 auto; max-width: 1140px; padding: 20px; background: #fff; color: #1b2420; font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 26px; margin: 0 0 12px; } h2 { font-size: 19px; margin: 28px 0 8px; }
+.pick { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 12px; }
+select { font: inherit; padding: 6px 10px; margin-left: 8px; }
+.scroll { overflow-x: auto; border: 1px solid #cdd6d1; border-radius: 10px; }
+svg { display: block; width: 100%; min-width: 860px; }
+svg text { font-family: system-ui, sans-serif; fill: #1b2420; }
+.title { font-size: 19px; font-weight: 700; } .sub { font-size: 14px; fill: #4c5a53 !important; }
+.pin { font-size: 16px; font-weight: 600; } .tag { font-size: 13px; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid #dde4e0; }
+.sw { display: inline-block; width: 26px; height: 6px; border-radius: 3px; margin-right: 10px; vertical-align: middle; }
+li { margin: 5px 0; }
+@media print { .pick { display: none; } body { padding: 0; } }
+</style>
+</head>
+<body>
+<h1>Motion tracker wiring</h1>
+<div class="pick">
+  <label>Radar <select id="sensor">
+    <option value="ld2450">1 × LD2450</option><option value="ld2410">2 × LD2410C</option><option value="c4001">2 × C4001</option>
+  </select></label>
+  <label>Board <select id="board"><option value="wroom">ESP32-WROOM-32</option><option value="s3">ESP32-S3-DevKitC-1</option><option value="s3mini">ESP32-S3 SuperMini</option></select></label>
+  <label><input type="checkbox" id="imu" checked> MPU6050 motion sensor (optional)</label>
+  <label>Screen <select id="tft"><option value="2.8">2.8" ILI9341</option><option value="3.2">3.2" ILI9341</option><option value="3.5">3.5" ILI9488</option><option value="">None</option></select></label>
+  <label>Sound <select id="sound"><option value="amp">Amplifier + speaker</option><option value="buzzer">Piezo buzzer</option><option value="">None</option></select></label>
+  <label>Vibration <select id="motor"><option value="coin">Coin motor + TIP120</option><option value="">None</option><option value="module">Module, three pins</option></select></label>
+</div>
+<div class="scroll"><svg id="d" viewBox="0 0 1100 620" role="img" aria-label="Wiring diagram; the same connections are listed in the table below"></svg></div>
+<h2>Wires to connect</h2>
+<table><thead><tr><th>Wire</th><th>From</th><th>To</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="switch" hidden>
+<h2>How to build the motor switch (TIP120)</h2>
+<p>You need: the TIP120, one <b>470 Ω</b> resistor (yellow, violet, brown), one diode (<b>1N4148, 1N4001 or 1N5819</b>) and the coin motor. The <b>input</b> is the ESP32 signal pin; the <b>output</b> is the motor. Build it on a small piece of stripboard or a breadboard.</p>
+<div class="scroll"><svg viewBox="0 0 900 520" role="img" aria-label="Motor switch: GPIO through a 470 ohm resistor to the TIP120 base; motor and diode between 3V3 and the collector; emitter to GND">
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M150 110H720" stroke="#e07a00"/><path d="M640 110V170" stroke="#e07a00"/><path d="M720 110V170" stroke="#e07a00"/>
+<path d="M150 320H190M270 320H420" stroke="#11894a"/>
+<path d="M150 440H480" stroke="#222"/><path d="M480 270V440" stroke="#222"/>
+<path d="M450 270V470H640V230M640 300H720V230" stroke="#7a4b2a"/><path d="M420 270V320" stroke="#11894a"/>
+</g>
+<circle cx="640" cy="300" r="7" fill="#7a4b2a"/><circle cx="480" cy="440" r="7" fill="#222"/>
+<rect x="190" y="305" width="80" height="30" rx="5" fill="#f2e4c4" stroke="#444" stroke-width="3"/>
+<rect x="206" y="305" width="7" height="30" fill="#d4b000"/><rect x="222" y="305" width="7" height="30" fill="#7b2fbe"/><rect x="238" y="305" width="7" height="30" fill="#7a4b2a"/>
+<text x="230" y="295" text-anchor="middle" class="tag">470 Ω resistor</text>
+<rect x="400" y="130" width="100" height="40" rx="4" fill="#b8bec4" stroke="#444" stroke-width="3"/><circle cx="450" cy="150" r="9" fill="#fff" stroke="#444" stroke-width="3"/>
+<rect x="400" y="170" width="100" height="100" rx="4" fill="#333"/>
+<text x="450" y="212" text-anchor="middle" class="pin" style="fill:#fff">TIP120</text><text x="450" y="236" text-anchor="middle" class="sub" style="fill:#ccc !important">printed side</text>
+<text x="408" y="300" class="pin">B</text><text x="438" y="300" class="pin" text-anchor="end"></text>
+<text x="456" y="300" class="pin">C</text><text x="486" y="300" class="pin">E</text>
+<text x="300" y="160" text-anchor="end" class="sub">metal tab = C</text>
+<circle cx="640" cy="200" r="30" fill="#fff" stroke="#444" stroke-width="4"/><text x="640" y="207" text-anchor="middle" class="pin">M</text>
+<path d="M705 215H735L720 185Z" fill="#444"/><path d="M703 183H737" stroke="#444" stroke-width="5"/><path d="M720 170V185M720 215V230" stroke="#444" stroke-width="5"/>
+<text x="748" y="196" class="tag">diode</text><text x="748" y="214" class="sub">stripe up, to 3V3</text>
+<text x="580" y="160" text-anchor="end" class="tag">coin motor</text>
+<rect x="600" y="80" width="190" height="410" rx="12" fill="none" stroke="#11894a" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="695" y="510" text-anchor="middle" class="title">OUTPUT: the motor</text>
+<g class="pin"><text x="20" y="116">3V3</text><text x="20" y="326">GPIO <tspan id="swpin"></tspan></text><text x="20" y="446">GND</text></g>
+<text x="20" y="60" class="title">INPUT: from the ESP32</text><text x="20" y="82" class="sub">three wires</text>
+<path d="M20 345H140" stroke="#11894a" stroke-width="3"/><text x="20" y="366" class="sub">signal: on = vibrate</text>
+<text x="300" y="498" class="sub">collector (C) to the motor's other wire and the diode's plain end</text>
+</svg></div>
+<ol>
+<li>Hold the TIP120 with the printed side facing you, legs down: left is <b>B</b> (base), middle <b>C</b> (collector), right <b>E</b> (emitter).</li>
+<li><b>B</b>: solder the 470 Ω resistor to it; the resistor's other end goes to the ESP32 signal pin. Either way round.</li>
+<li><b>E</b>: wire to the ESP32's GND.</li>
+<li><b>C</b>: wire to one motor wire, and to the diode's <b>plain</b> end.</li>
+<li>Join the other motor wire and the diode's <b>striped</b> end, and wire them to the ESP32's 3V3.</li>
+<li>Check: nothing touches the metal tab, and the diode stripe points to 3V3.</li>
+</ol>
+</div>
+<h2>Before you power on</h2>
+<ul id="notes"></ul>
+<script>
+"use strict";
+const C = { v5: "#d62828", v3: "#e07a00", gnd: "#222", data: "#1769d1", cmd: "#11894a", sda: "#8a3ffc", scl: "#b8860b" };
+// Must match firmware/src/bsp/boards/
+const PINS = {
+  wroom: { name: "ESP32-WROOM-32", a: [26, 27], b: [16, 17], i2c: [21, 22], tft: [13, 14, 4, 23, 18], amp: [25, 32, 33], buzzer: 19, motor: 2 },
+  s3: { name: "ESP32-S3-DevKitC-1", a: [4, 5], b: [6, 7], i2c: [8, 9], tft: [10, 14, 13, 11, 12], amp: [15, 16, 17], buzzer: 18, motor: 21 },
+  s3mini: { name: "ESP32-S3 SuperMini", a: [4, 5], b: [44, 43], i2c: [8, 9], tft: [10, 7, 13, 11, 12], amp: [1, 2, 6], buzzer: 3, motor: 3, printed: { 43: "TX", 44: "RX" } },
+};
+const SENSORS = {
+  ld2450: { name: "LD2450", pins: ["5V", "GND", "TX", "RX"], v: "5V", one: true },
+  ld2410: { name: "LD2410C", pins: ["VCC", "GND", "TX", "RX"], v: "5V" },
+  c4001: { name: "C4001", pins: ["VIN / +", "GND / −", "TX or D/T", "RX or C/R"], v: "3V3" },
+};
+const $ = (id) => document.getElementById(id);
+
+function draw() {
+  const p = PINS[$("board").value], s = SENSORS[$("sensor").value], imu = $("imu").checked, tft = $("tft").value, amp = $("sound").value === "amp", buzzer = $("sound").value === "buzzer";
+  const clash = $("motor").value && buzzer && p.motor === p.buzzer, motor = clash ? "" : $("motor").value, coin = motor === "coin";
+  const g = (n) => p.printed?.[n] ? `${p.printed[n]} (GPIO${n})` : `GPIO${n}`;
+  const extra = tft || amp || buzzer || motor, H = coin ? 1170 : motor ? 1110 : extra ? 900 : 620;
+  $("d").setAttribute("viewBox", `0 0 1100 ${H}`);
+  const power = s.v === "5V" ? C.v5 : C.v3;
+  const out = [], rows = [];
+  const text = (x, y, t, cls, anchor = "start") => out.push(`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${t}</text>`);
+  const box = (x, y, w, h, fill) => out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="#5d6b64" stroke-width="2"/>`);
+  const pad = (x, y, color) => out.push(`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="${color}" stroke-width="4"/>`);
+  const wire = (d, color) => out.push(`<path d="${d}" fill="none" stroke="#fff" stroke-width="11"/><path d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round"/>`);
+  const row = (color, what, from, to) => rows.push(`<tr><td><span class="sw" style="background:${color}"></span>${what}</td><td>${from}</td><td>${to}</td></tr>`);
+  const tag = (x, y, t) => text(x, y - 8, t, "tag", "middle");
+
+  const L = 420, R = 680, RX = 860; // ESP32 edges, radar edge
+  const radar = (y0, label, short, pins) => {
+    const ys = [0, 1, 2, 3].map((i) => y0 + i * 42);
+    const colors = [power, C.gnd, C.data, C.cmd];
+    const esp = [s.v, "GND", g(pins[0]), g(pins[1])];
+    const what = ["Power", "Ground", "Data from radar", "Commands to radar"];
+    wire(`M${R} ${ys[2]}H${RX}`, colors[2]);
+    wire(`M${R} ${ys[3]}H${RX}`, colors[3]);
+    if (short !== "B") { wire(`M${R} ${ys[1]}H${RX}`, colors[1]); wire(`M${R} ${ys[0]}H${RX}`, colors[0]); }
+    tag(815, ys[0], s.v); tag(815, ys[1], "GND"); tag(815, ys[2], "data"); tag(815, ys[3], "commands");
+    ys.forEach((y, i) => row(colors[i], what[i], `${label}: <b>${s.pins[i]}</b>`, `ESP32: <b>${esp[i]}</b>`));
+    return { ys, colors, label, esp, short };
+  };
+
+  const a = radar(110, s.one ? s.name : `Left ${s.name}`, "A", p.a);
+  const b = s.one ? null : radar(390, `Right ${s.name}`, "B", p.b);
+  if (b) {
+    wire(`M750 ${a.ys[1]}V${b.ys[1]}H${RX}`, C.gnd);
+    wire(`M715 ${a.ys[0]}V${b.ys[0]}H${RX}`, power);
+    tag(815, b.ys[0], s.v); tag(815, b.ys[1], "GND");
+    out.push(`<circle cx="750" cy="${a.ys[1]}" r="8" fill="${C.gnd}"/><circle cx="715" cy="${a.ys[0]}" r="8" fill="${power}"/>`);
+  }
+  const my = [194, 236, 278, 320], mc = [C.v3, C.gnd, C.sda, C.scl];
+  const mp = ["VCC", "GND", "SDA", "SCL"], me = ["3V3", "GND", g(p.i2c[0]), g(p.i2c[1])];
+  if (imu) my.forEach((y, i) => {
+    wire(`M250 ${y}H${L}`, mc[i]);
+    tag(335, y, ["3V3", "GND", "SDA", "SCL"][i]);
+    row(mc[i], ["Power", "Ground", "I2C data", "I2C clock"][i], `MPU6050: <b>${mp[i]}</b>`, `ESP32: <b>${me[i]}</b>`);
+  });
+
+  // screen on the left, amplifier on the right
+  const part = (name, names, to, colors, what, y0, left) => names.map((n, i) => {
+    const y = Array.isArray(y0) ? y0[i] : y0 + i * 42;
+    wire(left ? `M250 ${y}H${L}` : `M${R} ${y}H${RX}`, colors[i]);
+    tag(left ? 335 : 790, y, what[i]);
+    row(colors[i], what[i], `${name}: <b>${n}</b>`, `ESP32: <b>${to[i]}</b>`);
+    return { y, n, to: to[i], color: colors[i] };
+  });
+  const screen = tft ? part("Screen", ["VCC", "GND", "CS", "RESET", "DC", "SDI (MOSI)", "SCK", "LED"],
+    ["3V3", "GND", ...p.tft.map(g), "3V3"], [C.v3, C.gnd, "#0b8a8a", "#7a4b2a", "#c2188b", C.data, C.scl, C.v3],
+    ["3V3", "GND", "select", "reset", "data/command", "picture data", "clock", "backlight"], 440, true) : [];
+  const sound = amp ? part("Amplifier", ["VIN", "GND", "BCLK", "LRC", "DIN"], ["5V", "GND", ...p.amp.map(g)],
+    [C.v5, C.gnd, C.scl, "#0b8a8a", C.data], ["5V", "GND", "bit clock", "left/right clock", "sound data"], 650, false)
+    : buzzer ? part("Buzzer", ["+", "−"], [g(p.buzzer), "GND"], [C.data, C.gnd], ["sound signal", "GND"], 692, false) : [];
+  if (coin) {
+    sound.push(...part("Motor circuit", ["one motor wire, and the diode's striped end", "470 ohm resistor, then the transistor's base (B)", "transistor's emitter (E)"],
+      ["3V3", g(p.motor), "GND"], [C.v3, C.cmd, C.gnd], ["3V3", "strength", "GND"], [940, 1042, 1100], false));
+    row("#7a4b2a", "Motor switch", "Transistor: <b>collector (C)</b>", "<b>other motor wire</b>, and the diode's plain end");
+  } else if (motor) sound.push(...part("Vibration motor module", ["VCC", "GND", "IN"], ["5V", "GND", g(p.motor)],
+    [C.v5, C.gnd, C.cmd], ["5V", "GND", "strength"], 944, false));
+
+  // ESP32
+  box(L, 40, R - L, H - 80, "#e9eef6");
+  text(550, 72, p.name, "title", "middle");
+  box(512, H - 68, 76, 40, "#c9ced6"); text(550, H - 43, "USB", "pin", "middle");
+  text(550, 92, "follow the labels, not positions", "sub", "middle");
+  for (const r of [a, b]) r?.ys.forEach((y, i) => {
+    if (r === b && i < 2) return; // shares radar A's power and ground
+    pad(R, y, r.colors[i]); text(R - 16, y + 6, r.esp[i] === "5V" ? "5V / VIN" : r.esp[i], "pin", "end");
+  });
+  if (imu) my.forEach((y, i) => { pad(L, y, mc[i]); text(L + 16, y + 6, me[i], "pin"); });
+
+  for (const q of screen) { pad(L, q.y, q.color); text(L + 16, q.y + 6, q.to, "pin"); }
+  for (const q of sound) { pad(R, q.y, q.color); text(R - 16, q.y + 6, q.to === "5V" ? "5V / VIN" : q.to, "pin", "end"); }
+  if (tft) {
+    box(35, 374, 215, 394, "#fdf1e3");
+    text(142, 402, `${tft}" screen`, "title", "middle");
+    text(142, 421, tft === "3.5" ? "ILI9488" : "ILI9341", "sub", "middle");
+    for (const q of screen) { pad(250, q.y, q.color); text(234, q.y + 6, q.n, "pin", "end"); }
+    text(51, 700, "T_ pins and SDO:", "sub"); text(51, 718, "not used", "sub");
+  }
+  if (amp) {
+    box(RX, 584, 215, 268, "#fbe9ee");
+    text(RX + 107, 614, "MAX98357A amplifier", "title", "middle");
+    for (const q of sound.slice(0, 5)) { pad(RX, q.y, q.color); text(RX + 16, q.y + 6, q.n, "pin"); }
+    text(1012, 722, "+", "pin", "end"); text(1012, 752, "−", "pin", "end");
+    out.push(`<path d="M1018 717H1032M1018 747H1032" stroke="#444" stroke-width="4"/><path d="M1032 708h10l18-16v80l-18-16h-10z" fill="#444"/>`);
+    text(1066, 796, "speaker", "sub", "end");
+  }
+
+  if (buzzer) {
+    box(RX, 626, 215, 136, "#fbe9ee");
+    text(RX + 107, 656, "Passive piezo buzzer", "title", "middle");
+    for (const q of sound.slice(0, 2)) { pad(RX, q.y, q.color); text(RX + 16, q.y + 6, q.n, "pin"); }
+    out.push(`<circle cx="1030" cy="713" r="26" fill="#444"/><circle cx="1030" cy="713" r="6" fill="#fbe9ee"/>`);
+  }
+  if (coin) {
+    box(RX, 880, 215, 250, "#eef7d9");
+    text(RX + 107, 908, "Coin motor circuit", "title", "middle");
+    const line = (d) => out.push(`<path d="${d}" fill="none" stroke="#444" stroke-width="3"/>`);
+    const X = 985, D = 1040;
+    line(`M${RX} 940H${D}V1010H${X}M${X} 940V1026L968 1036M968 1048L${X} 1058V1100H${RX}M${RX} 1042H968`);
+    out.push(`<path d="M968 1026V1058" stroke="#444" stroke-width="6"/><path d="M979 1061L${X} 1052L${X + 5} 1064Z" fill="#444"/>`);
+    out.push(`<circle cx="${X}" cy="975" r="17" fill="#fff" stroke="#444" stroke-width="3"/>`);
+    text(X, 981, "M", "pin", "middle");
+    out.push(`<path d="M${D - 11} 984H${D + 11}L${D} 966Z" fill="#444"/><path d="M${D - 11} 964H${D + 11}" stroke="#444" stroke-width="4"/>`);
+    out.push(`<rect x="890" y="1034" width="46" height="16" fill="#fff" stroke="#444" stroke-width="3"/>`);
+    text(913, 1026, "470 Ω", "tag", "middle");
+    text(956, 1034, "B", "tag", "middle"); text(X + 8, 1030, "C", "tag"); text(X + 8, 1082, "E", "tag");
+    text(X + 24, 1052, "TIP120", "tag");
+    for (const q of sound.slice(-3)) pad(RX, q.y, q.color);
+  } else if (motor) {
+    box(RX, 880, 215, 190, "#eef7d9");
+    text(RX + 107, 912, "Vibration module", "title", "middle");
+    for (const q of sound.slice(-3)) { pad(RX, q.y, q.color); text(RX + 16, q.y + 6, q.n, "pin"); }
+  }
+
+  // radars
+  for (const r of [a, b]) if (r) {
+    box(RX, r.ys[0] - 66, 215, 226, "#e6f5ec");
+    text(RX + 107, r.ys[0] - 36, r.label, "title", "middle");
+    r.ys.forEach((y, i) => { pad(RX, y, r.colors[i]); text(RX + 16, y + 6, s.pins[i], "pin"); });
+    if (s.name === "LD2410C") text(RX + 199, r.ys[3] + 6, "OUT: not used", "sub", "end");
+    if (s.name === "C4001") text(RX + 199, r.ys[0] - 16, "switch on UART", "sub", "end");
+  }
+  if (imu) {
+    box(35, 128, 215, 226, "#f3ecfb");
+    text(142, 158, "MPU6050", "title", "middle");
+    my.forEach((y, i) => { pad(250, y, mc[i]); text(234, y + 6, mp[i], "pin", "end"); });
+    text(51, 282, "other pins:", "sub"); text(51, 300, "not used", "sub");
+  }
+  if (b) text(35, extra ? 810 : 470, "● dot: wires joined", "sub"), text(35, extra ? 834 : 494, "no dot: wires only cross", "sub");
+
+  $("d").innerHTML = out.join("");
+  $("rows").innerHTML = rows.join("");
+  const notes = [
+    "Wire everything with USB and any battery disconnected.",
+    "Match the names printed on your boards. Pin order differs between versions.",
+    "TX and RX cross over: the radar's TX sends data into the ESP32.",
+    "Every part must share ground (GND).",
+    s.v === "5V" ? "Power the radar from the ESP32 pin marked 5V or VIN. Never connect 5V to 3V3 or to a GPIO pin."
+      : "Power the C4001 boards from 3V3. If the ESP32 restarts by itself, use a separate 3.3 V supply and join its ground.",
+  ];
+  if (p.printed) notes.push("Check that your SuperMini's edge pins read 1 to 13, TX, RX, 5V, GND and 3V3: versions can differ. The edge labels may show only the number, so GPIO4 is marked 4.",
+    "Keep wires, metal and the battery away from the small antenna at the end opposite the USB plug.");
+  if (s.one) notes.push("Face the LD2450 straight ahead, with no metal in front of it.");
+  else notes.push(`Place the ${s.name} boards side by side, each turned 30° outward. Left and right are as seen from behind the tracker.`,
+    `The ESP32's ${s.v} pin feeds both radars: split it with a breadboard rail or a joined wire.`);
+  if (s.name === "LD2410C") notes.push("Leave the OUT pins unconnected.");
+  if (s.v === "3V3" && imu) notes.push("The MPU6050 shares the same 3V3 supply as the radars.");
+  if (extra || imu) notes.push("5V, 3V3 and GND appear several times in the drawing, but each name is one shared connection. Use breadboard rails.");
+  if (tft) notes.push(`All three screen sizes connect the same way. In the app, set Screen to ${tft === "3.5" ? '3.5" ILI9488' : '2.8" or 3.2" ILI9341'}.`);
+  if (tft) notes.push("Check the screen's pin names against your module. If the ESP32 restarts by itself, give the screen its own supply and join the grounds.");
+  if (amp) notes.push("Connect the speaker only to the amplifier's + and − outputs, never to ground.");
+  if (buzzer) notes.push("Use a <b>passive</b> piezo that works at 3.3 V and needs less than 20 mA. If neither leg is marked +, either way round works.",
+    "Recommended: put a resistor of 100 to 220 ohm in the signal wire to protect the pin.");
+  if (amp || buzzer) notes.push(`In the app, set Sound comes from to ${amp ? "Amplifier and speaker" : "Piezo buzzer"}.`);
+  if (coin) notes.push("Never connect the coin motor straight to a GPIO pin: it draws too much. The transistor switches it.",
+    "Transistor: TIP120. With its printed side facing you and legs down, the legs are B, C, E from left to right. The metal tab is also C: keep it from touching other wires. See the motor switch drawing below.",
+    "Diode: 1N4148, 1N4001 or 1N5819. Its striped end goes to 3V3; backwards, it shorts the supply when the motor runs.",
+    "Power the motor from 3V3, never 5V. The TIP120 itself uses up about 0.8 V, so the motor gets about 2.5 V: a little weaker than full strength, but safe. Either motor wire can go either way round.");
+  else if (motor) notes.push("Use a vibration <b>module</b> with three pins. Never connect a bare two-wire motor to a GPIO pin: it needs a transistor and a diode.",
+    "The module's signal pin may be marked IN, SIG or S. If the module is for 3.3 V only, connect VCC to 3V3 instead of 5V.");
+  if (clash) notes.push("<b>The vibration motor is not drawn:</b> on this board it uses the buzzer's pin, so choose one. The amplifier works with either.");
+  notes.push(`In the app, set Sensor type to ${s.name} and press Save to tracker.`);
+  $("switch").hidden = !coin; $("swpin").textContent = coin ? p.motor : "";
+  $("notes").innerHTML = notes.map((n) => `<li>${n}</li>`).join("");
+}
+for (const id of ["sensor", "board", "imu", "tft", "sound", "motor"]) $(id).onchange = draw;
+const q = new URLSearchParams(location.search);
+for (const id of ["sensor", "board", "tft", "sound", "motor"]) if (q.get(id)) $(id).value = q.get(id);
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "template": "blank_A1_PETG.3mf",
+  "output": "MotionTracker_Body_A1_PETG.3mf",
+  "title": "Motion tracker - rear half, grip and battery cap",
+  "description": "For the 3.2 inch top shell, LD2450, ESP32-S3 SuperMini and Miady HYD001 battery. Print the fit tests first.",
+  "plates": {
+    "1": "Fit tests (print first)",
+    "2": "Rear half",
+    "3": "Grip",
+    "4": "Battery cap"
+  },
+  "parts": [
+    {
+      "stl": "fit_test_clips.stl",
+      "name": "Fit_Test_Clips",
+      "plate": 1,
+      "settings": {
+        "layer_height": "0.2",
+        "wall_loops": "3",
+        "sparse_infill_density": "15%",
+        "brim_type": "no_brim",
+        "enable_support": "0"
+      }
+    },
+    {
+      "stl": "fit_test_grip.stl",
+      "name": "Fit_Test_Grip_End",
+      "plate": 1,
+      "settings": {
+        "layer_height": "0.2",
+        "wall_loops": "3",
+        "sparse_infill_density": "15%",
+        "brim_type": "no_brim",
+        "enable_support": "0"
+      }
+    },
+    {
+      "stl": "battery_cap.stl",
+      "name": "Battery_Cap_Test",
+      "plate": 1,
+      "settings": {
+        "layer_height": "0.2",
+        "wall_loops": "4",
+        "sparse_infill_density": "40%",
+        "brim_type": "no_brim",
+        "enable_support": "0"
+      }
+    },
+    {
+      "stl": "rear_half.stl",
+      "name": "Rear_Half",
+      "plate": 2,
+      "settings": {
+        "layer_height": "0.2",
+        "wall_loops": "4",
+        "sparse_infill_density": "25%",
+        "brim_type": "no_brim",
+        "enable_support": "0"
+      }
+    },
+    {
+      "stl": "grip.stl",
+      "name": "Grip",
+      "plate": 3,
+      "settings": {
+        "layer_height": "0.2",
+        "wall_loops": "4",
+        "sparse_infill_density": "25%",
+        "brim_type": "outer_only",
+        "enable_support": "0",
+        "brim_width": "6"
+      }
+    },
+    {
+      "stl": "battery_cap.stl",
+      "name": "Battery_Cap",
+      "plate": 4,
+      "settings": {
+        "layer_height": "0.2",
+        "wall_loops": "4",
+        "sparse_infill_density": "40%",
+        "brim_type": "no_brim",
+        "enable_support": "0"
+      }
+    }
+  ]
+}

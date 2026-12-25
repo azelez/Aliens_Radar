@@ -1,0 +1,29 @@
+# Passwords: never commit
+secrets.h
+
+# Compiled firmware and tests
+.pio/
+firmware/test_host/run_*
+*.o
+*.elf
+*.bin
+
+# Generated 3D models: rebuild with case/top_shell.py
+*.stl
+*.3mf
+# ...except the empty Bambu Studio project they are built from
+!case/blank_A1_PETG.3mf
+
+# Python, editors and system files
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.DS_Store
+._*
+
+# KiCad's per-user files
+*.kicad_prl
+*-backups/
+fp-info-cache

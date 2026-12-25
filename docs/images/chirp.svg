@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Frequency against time for the transmitted chirp and its delayed echo; the gap between them is the beat frequency" font-family="system-ui, Helvetica, Arial, sans-serif"><defs><marker id="a191919" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker><marker id="a666666" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666666"/></marker><marker id="a257de0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="af47230" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f47230"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><line x1="90.0" y1="320.0" x2="870.0" y2="320.0" stroke="#666666" stroke-width="1.5" marker-end="url(#a666666)"/>
+<line x1="90.0" y1="320.0" x2="90.0" y2="50.0" stroke="#666666" stroke-width="1.5" marker-end="url(#a666666)"/>
+<text x="870.0" y="346.0" font-size="15" fill="#666666" text-anchor="end">time</text>
+<text x="100.0" y="58.0" font-size="15" fill="#666666" text-anchor="start">frequency</text>
+<text x="82.0" y="325.0" font-size="14" fill="#666666" text-anchor="end">24.00</text>
+<text x="82.0" y="95.0" font-size="14" fill="#666666" text-anchor="end">24.25</text>
+<text x="82.0" y="113.0" font-size="14" fill="#666666" text-anchor="end">GHz</text>
+<path d="M100.0 320.0L330.0 90.0" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M142.0 320.0L330.0 132.0" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round"/>
+<path d="M345.0 320.0L575.0 90.0" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M387.0 320.0L575.0 132.0" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round"/>
+<path d="M590.0 320.0L820.0 90.0" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M632.0 320.0L820.0 132.0" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round"/>
+<line x1="495.0" y1="173.0" x2="495.0" y2="209.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<line x1="495.0" y1="209.0" x2="495.0" y2="173.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<text x="507.0" y="216.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">beat</text>
+<line x1="145.0" y1="275.0" x2="187.0" y2="275.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<text x="195.0" y="280.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">delay</text>
+<line x1="300.0" y1="378.0" x2="330.0" y2="378.0" stroke="#257de0" stroke-width="3"/>
+<text x="338.0" y="383.0" font-size="15" fill="#191919" text-anchor="start">transmitted chirp</text>
+<line x1="500.0" y1="378.0" x2="530.0" y2="378.0" stroke="#f47230" stroke-width="3"/>
+<text x="538.0" y="383.0" font-size="15" fill="#191919" text-anchor="start">echo (delay exaggerated)</text></svg>

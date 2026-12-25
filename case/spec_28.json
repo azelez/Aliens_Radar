@@ -1,0 +1,36 @@
+{
+  "template": "blank_A1_PETG.3mf",
+  "output": "MotionTracker_Top_28in_A1_PETG.3mf",
+  "title": "Motion tracker - top shell, 2.8 inch screen",
+  "description": "Snap-in top shell for a 2.8 inch SPI screen module. Print the fit test first.",
+  "plates": {
+    "1": "Fit test (print first)",
+    "2": "Top shell"
+  },
+  "parts": [
+    {
+      "stl": "fit_test_28.stl",
+      "name": "Fit_Test_28in",
+      "plate": 1,
+      "settings": {
+        "layer_height": "0.2",
+        "wall_loops": "3",
+        "sparse_infill_density": "15%",
+        "brim_type": "no_brim",
+        "enable_support": "0"
+      }
+    },
+    {
+      "stl": "top_shell_28.stl",
+      "name": "Top_Shell_28in",
+      "plate": 2,
+      "settings": {
+        "layer_height": "0.2",
+        "wall_loops": "4",
+        "sparse_infill_density": "25%",
+        "brim_type": "no_brim",
+        "enable_support": "0"
+      }
+    }
+  ]
+}

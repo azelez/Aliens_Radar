@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" role="img" aria-label="Block diagram: radar, motion sensor, ESP32 layers, screen, sound and web app" font-family="system-ui, Helvetica, Arial, sans-serif"><defs><marker id="a191919" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker><marker id="a666666" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666666"/></marker><marker id="a257de0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="af47230" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f47230"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><rect x="20.0" y="60.0" width="190.0" height="90.0" rx="10" fill="#fdeee6" stroke="#f47230" stroke-width="1.5"/>
+<text x="115.0" y="91.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Radar</text>
+<text x="115.0" y="112.0" font-size="14" fill="#666666" text-anchor="middle">LD2450, or a pair of</text>
+<text x="115.0" y="133.0" font-size="14" fill="#666666" text-anchor="middle">LD2410C or C4001</text>
+<rect x="20.0" y="250.0" width="190.0" height="90.0" rx="10" fill="#fdeee6" stroke="#f47230" stroke-width="1.5"/>
+<text x="115.0" y="281.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">MPU6050</text>
+<text x="115.0" y="302.0" font-size="14" fill="#666666" text-anchor="middle">how the tracker turns</text>
+<text x="115.0" y="323.0" font-size="14" fill="#666666" text-anchor="middle">(optional)</text>
+<rect x="290.0" y="20.0" width="360.0" height="440.0" rx="14" fill="#fafafa" stroke="#999999" stroke-width="1.5"/>
+<text x="470.0" y="48.0" font-size="20" fill="#191919" text-anchor="middle" font-weight="600">ESP32</text>
+<rect x="310.0" y="65.0" width="320.0" height="62.0" rx="10" fill="#e8f1fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="470.0" y="92.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Drivers</text>
+<text x="470.0" y="113.0" font-size="14" fill="#666666" text-anchor="middle">decode each sensor's messages</text>
+<rect x="310.0" y="160.0" width="320.0" height="62.0" rx="10" fill="#e8f1fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="470.0" y="187.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Position</text>
+<text x="470.0" y="208.0" font-size="14" fill="#666666" text-anchor="middle">distance and angle to x, y</text>
+<rect x="310.0" y="255.0" width="320.0" height="62.0" rx="10" fill="#e8f1fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="470.0" y="282.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Tracking</text>
+<text x="470.0" y="303.0" font-size="14" fill="#666666" text-anchor="middle">smooth, follow, ignore fast swings</text>
+<rect x="310.0" y="350.0" width="320.0" height="62.0" rx="10" fill="#e8f1fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="470.0" y="377.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Output</text>
+<text x="470.0" y="398.0" font-size="14" fill="#666666" text-anchor="middle">draw, make sounds, send data</text>
+<line x1="470.0" y1="127.0" x2="470.0" y2="158.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<line x1="470.0" y1="222.0" x2="470.0" y2="253.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<line x1="470.0" y1="317.0" x2="470.0" y2="348.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<text x="470.0" y="443.0" font-size="14" fill="#666666" text-anchor="middle">WiFi updates (OTA) run alongside</text>
+<line x1="210.0" y1="100.0" x2="308.0" y2="100.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<text x="250.0" y="90.0" font-size="14" fill="#666666" text-anchor="middle">UART</text>
+<line x1="210.0" y1="286.0" x2="308.0" y2="286.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<text x="250.0" y="276.0" font-size="14" fill="#666666" text-anchor="middle">I2C</text>
+<rect x="740.0" y="190.0" width="180.0" height="76.0" rx="10" fill="#f3f3f3" stroke="#999999" stroke-width="1.5"/>
+<text x="830.0" y="214.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Screen</text>
+<text x="830.0" y="235.0" font-size="14" fill="#666666" text-anchor="middle">2.8, 3.2 or 3.5 inch</text>
+<text x="830.0" y="256.0" font-size="14" fill="#666666" text-anchor="middle">(optional)</text>
+<rect x="740.0" y="290.0" width="180.0" height="76.0" rx="10" fill="#f3f3f3" stroke="#999999" stroke-width="1.5"/>
+<text x="830.0" y="314.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Sound (optional)</text>
+<text x="830.0" y="335.0" font-size="14" fill="#666666" text-anchor="middle">amplifier + speaker,</text>
+<text x="830.0" y="356.0" font-size="14" fill="#666666" text-anchor="middle">or piezo buzzer</text>
+<rect x="740.0" y="390.0" width="180.0" height="76.0" rx="10" fill="#f3f3f3" stroke="#999999" stroke-width="1.5"/>
+<text x="830.0" y="424.0" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Web app</text>
+<text x="830.0" y="445.0" font-size="14" fill="#666666" text-anchor="middle">phone or computer</text>
+<path d="M630.0 381.0L690.0 381.0L690.0 228.0" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/>
+<line x1="690.0" y1="228.0" x2="738.0" y2="228.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<text x="712.0" y="219.0" font-size="14" fill="#666666" text-anchor="middle">SPI</text>
+<path d="M630.0 381.0L690.0 381.0L690.0 328.0" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/>
+<line x1="690.0" y1="328.0" x2="738.0" y2="328.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<text x="712.0" y="319.0" font-size="14" fill="#666666" text-anchor="middle">pins</text>
+<path d="M630.0 381.0L690.0 381.0L690.0 428.0" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/>
+<line x1="690.0" y1="428.0" x2="738.0" y2="428.0" stroke="#191919" stroke-width="2" marker-end="url(#a191919)"/>
+<text x="712.0" y="419.0" font-size="14" fill="#666666" text-anchor="middle">WiFi</text></svg>

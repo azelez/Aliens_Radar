@@ -1,0 +1,32 @@
+Qty,Designator,Value,What it does,Manufacturer,Part number,LCSC,Footprint,Fitted by
+1,J1,USB-C,"USB-C: power from the battery, and flashing",Korean Hroparts,TYPE-C-31-M-12,C165948,USB_C_Receptacle_HRO_TYPE-C-31-M-12,JLCPCB
+2,R1 R2,5.1k,Asks a USB-C source for 5 V,UNI-ROYAL,0603WAF5101T5E,C23186,R_0603_1608Metric,JLCPCB
+1,U2,USBLC6-2SC6,Static protection for USB,STMicroelectronics,USBLC6-2SC6,C7519,SOT-23-6,JLCPCB
+1,U3,TLV1117LV33,"3.3 V regulator, 1 A, low dropout",Texas Instruments,TLV1117LV33DCYR,C15578,SOT-223-3_TabPin2,JLCPCB
+3,C1 C6 C10,10uF,Regulator input; Radar supply; Motor supply,Samsung,CL21A106KAYNNNE,C15850,C_0805_2012Metric,JLCPCB
+2,C2 C3,22uF,"Regulator output; ESP32 supply, for WiFi peaks",Samsung,CL21A226MOQNNNE,C98190,C_0805_2012Metric,JLCPCB
+1,D2,Red,Power light,Hubei KENTO,KT-0603R,C2286,LED_0603_1608Metric,JLCPCB
+3,R11 R9 R10,1k,Power light current; Limits the switch's input current; Discharges the piezo between waves,UNI-ROYAL,0603WAF1001T5E,C21190,R_0603_1608Metric,JLCPCB
+1,U1,ESP32-S3-WROOM-1-N8,"Processor with WiFi, 8 MB flash",Espressif,ESP32-S3-WROOM-1-N8,C2913198,ESP32-S3-WROOM-1,JLCPCB
+4,C4 C7 C8 C9,100nF,ESP32 supply; Motion sensor supply; Motion sensor I/O supply; Motion sensor's internal regulator,Yageo,CC0603KRX7R9BB104,C14663,C_0603_1608Metric,JLCPCB
+3,R3 R4 R12,10k,Keeps the ESP32 running; Normal start unless BOOT is held; Keeps the unused touch chip quiet,UNI-ROYAL,0603WAF1002T5E,C25804,R_0603_1608Metric,JLCPCB
+1,C5,1uF,Clean start after power-up,Samsung,CL10A105KB8NNNC,C15849,C_0603_1608Metric,JLCPCB
+1,SW2,RESET,Restarts the tracker,XKB,TS-1187A-B-A-B,C318884,SW_Push_1P1T_XKB_TS-1187A,JLCPCB
+1,SW1,BOOT,Hold while pressing RESET to flash by USB,XKB,TS-1187A-B-A-B,C318884,SW_Push_1P1T_XKB_TS-1187A,JLCPCB
+1,J3,"Display 3.2"" ILI9341 SPI","1x14 female socket, 8.5 mm tall, on the BACK of the board",Kinghelm,KH-2.54FH-1X14P-H8.5,C2905420,PinSocket_1x14_P2.54mm_Vertical,You
+1,J2,LD2450 radar,1x4 pin header for the radar's cable,Ckmtw,B-2100S04P-A110,C124378,PinHeader_1x04_P2.54mm_Vertical,You
+1,U4,MPU-6500,"Motion sensor, newer version of the MPU6050",TDK InvenSense,MPU-6500,C50278,InvenSense_QFN-24_3x3mm_P0.4mm,JLCPCB
+2,R5 R6,4.7k,I2C pull-up,UNI-ROYAL,0603WAF4701T5E,C23162,R_0603_1608Metric,JLCPCB
+1,LS1,Piezo,"Passive piezo speaker, 12 x 12 mm, loudest at 4 kHz",Murata,PKLCS1212E4001-R1,C113159,Buzzer_Murata_PKLCS1212E,JLCPCB
+1,Q2,MMBT3904,"Piezo switch, so it gets 5 V",JCET,MMBT3904,C20526,SOT-23,JLCPCB
+1,M1,Coin motor 3 V,"Your coin motor: stick it on the circle, solder its two wires",BestTong,A000004,,CoinMotor_10mm,You
+1,Q1,AO3400A,"Motor switch, replaces the TIP120",AOS,AO3400A,C20917,SOT-23,JLCPCB
+1,D1,B5819W,Absorbs the motor's voltage spike,CJ,B5819W,C8598,D_SOD-123,JLCPCB
+1,R7,100,Softens the switch's edges,UNI-ROYAL,0603WAF1000T5E,C22775,R_0603_1608Metric,JLCPCB
+1,R8,100k,Keeps the motor off at start-up,UNI-ROYAL,0603WAF1003T5E,C25803,R_0603_1608Metric,JLCPCB
+1,,"3.2"" display","ILI9341, 320x240, SPI, 14 pins; plugs into J3",DIANN,,,,"You, not on the board"
+1,,LD2450 radar,"With its 4-wire cable, for J2",Hi-Link,HLK-LD2450,,,"You, not on the board"
+1,,USB battery,"Stick, 4 x 1.1 x 1.1 in",Miady,HYD001,,,"You, not on the board"
+1,,USB-C cable,"USB-A to USB-C, thin, 20 to 30 cm",,,,,"You, not on the board"
+4,,"M3 standoff, 11 mm",Between display and board: 10 mm plus a 1 mm washer also works,,,,,"You, not on the board"
+8,,M3 x 6 screw,Leave out where the case holds the display,,,,,"You, not on the board"

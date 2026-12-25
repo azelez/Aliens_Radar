@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div id="scope"><canvas id="radar" role="img" aria-label="Radar display"></canvas></div>
+  <section id="readout">
+    <div><span id="range">--.-</span><small>m</small></div>
+    <p id="message">Not connected</p>
+  </section>
+  <nav>
+    <button id="sound" aria-pressed="false">Sound off</button>
+    <button id="demo" aria-pressed="false">Demo off</button>
+    <button id="toggle" aria-expanded="false" aria-controls="panel">Settings</button>
+  </nav>
+  <section id="panel" hidden>
+    <form id="connect">
+      <label>Tracker address <input id="host" autocomplete="off" spellcheck="false"></label>
+      <button>Connect</button>
+    </form>
+    <label>Display range
+      <select id="maxRange"><option value="2">2 m</option><option value="4">4 m</option><option value="6">6 m</option><option value="12">12 m</option></select>
+    </label>
+    <label class="check"><input type="checkbox" id="movingOnly"> Show moving targets only</label>
+    <form id="config">
+      <h2>Sensor layout</h2>
+      <label>Sensor type
+        <select name="sensor">
+          <option value="0">HLK-LD2410C (two boards)</option>
+          <option value="1">DFRobot C4001 (two boards)</option>
+          <option value="2">HLK-LD2450 (one board)</option>
+        </select>
+      </label>
+      <div id="pairOnly">
+      <label>Mode
+        <select name="mode">
+          <option value="0">Side by side, angled outward</option>
+          <option value="1">Fixed, spaced apart</option>
+        </select>
+      </label>
+      <label>Distance between boards (cm) <input name="baseline" type="number" min="1" max="1000" step="any"></label>
+      <label>Outward angle of each board (°) <input name="splay" type="number" min="0" max="60" step="any"></label>
+      <label>Left/right sensitivity <input name="gain" type="number" min="0.1" max="10" step="any"></label>
+      </div>
+      <label>Aim correction (°) <input name="trim" type="number" min="-45" max="45" step="any"></label>
+      <label>Pause when turning faster than (°/s) <input name="turnLimit" type="number" min="10" max="500" step="any"></label>
+      <label class="check"><input name="swap" type="checkbox"> Swap left and right</label>
+      <h2>Tracker screen, sound and vibration</h2>
+      <label>Screen
+        <select name="screen"><option value="1">2.8" or 3.2" ILI9341, 320×240</option><option value="2">3.5" ILI9488, 480×320</option><option value="0">Off</option></select>
+      </label>
+      <label class="check"><input name="flip" type="checkbox"> Turn its picture upside down</label>
+      <label>Range on its screen
+        <select name="range"><option value="2">2 m</option><option value="4">4 m</option><option value="6">6 m</option><option value="12">12 m</option></select>
+      </label>
+      <label>Sound comes from
+        <select name="sound"><option value="0">Amplifier and speaker</option><option value="1">Piezo buzzer</option></select>
+      </label>
+      <label>Tracker volume (0 = mute) <input name="volume" type="number" min="0" max="100" step="any"></label>
+      <label>Vibration strength (0 = off) <input name="vibration" type="number" min="0" max="100" step="any"></label>
+      <button id="save" disabled>Save to tracker</button>
+    </form>
+    <h2>Sensors</h2>
+    <div id="sensors"></div>
+    <p id="imu"></p>
+    <p id="info"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
